@@ -1598,7 +1598,7 @@ const MAKES0 = [
 const CATS0 = [["cat_sc", "Scooter", true], ["cat_mc", "Motorcycle", true], ["cat_adv", "Adventure", true], ["cat_cr", "Cruiser", false]]
   .map(([id, name, is_active]) => ({ id, name, is_active }));
 
-const SVCS0 = [["svc_tour", "tour", "Tour"], ["svc_gigg", "gigg", "Gigg"], ["svc_lux", "lux", "Lux"]].map(([id, code, name]) => ({ id, code, name }));
+const SVCS0 = [["svc_tour", "tour", "Tour"], ["svc_gigg", "gigg", "Gig"], ["svc_lux", "lux", "Lux"]].map(([id, code, name]) => ({ id, code, name }));
 
 // code, name, has_number, has_expiry, has_back_side, accepts_pdf, starts_after_months, remind_days_before, erp_id
 const DOCS0 = [
@@ -2042,7 +2042,7 @@ const { useState } = React;
 const { html, ICON } = BITS;
 const B = BIKO;
 const { VehicleSheet, useFleetFilters, SORTS, unit } = FLEET;
-const SVC = { tour: "Tour", gigg: "Gigg", lux: "Lux" };
+const SVC = { tour: "Tour", gigg: "Gig", lux: "Lux" };
 const insurance = v => v.docDays < 0 ? `Expired ${B.plural(-v.docDays, "day")} ago` : `${B.plural(v.docDays, "day")} left`;
 
 function FilterBar({ f }) {
@@ -2099,7 +2099,7 @@ const { useState, useEffect, useRef } = React;
 const { html } = BITS;
 const B = BIKO;
 const SVC_COL = { tour: "#f2a600", gigg: "#00b894", lux: "#6a4ce2" };
-const SVC_NAME = { tour: "Tour", gigg: "Gigg", lux: "Lux" };
+const SVC_NAME = { tour: "Tour", gigg: "Gig", lux: "Lux" };
 const STATE_COL = { Available: "#00b894", OnRent: "#257de0", ReturnCheck: "#f2a600", Reserved: "#6a4ce2", Unavailable: "#ec4647" };
 const STAGE_RAMP = ["#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be"];
 const day = i => { const d = new Date(); d.setDate(d.getDate() - (B.REVENUE.length - 1 - i)); return d; };
@@ -2224,7 +2224,7 @@ window.CHARTS = { Insights, SVC_COL };
 const { useState, useEffect, useRef, useMemo } = React;
 const { html, CountUp, Sheet, ICON } = BITS;
 const B = BIKO;
-const SVC = { tour: "Tour", gigg: "Gigg", lux: "Lux" };
+const SVC = { tour: "Tour", gigg: "Gig", lux: "Lux" };
 const ANAMUDI = { lat: 10.1696, lng: 77.0615 };
 
 const bookingOf = v => B.BOOKINGS.find(b => b.id === v.booking);
@@ -2785,7 +2785,7 @@ const { useState } = React;
 const { html, ICON } = BITS;
 const B = BIKO;
 const FILTERS = [["all", "All"], ["late", "Late"], ["action", "Needs action"], ["before", "Before handover"], ["rent", "On rent"]];
-const SVC = { tour: "Tour", gigg: "Gigg", lux: "Lux" };
+const SVC = { tour: "Tour", gigg: "Gig", lux: "Lux" };
 const status = b => b.overdue ? ["bad", "Late"] : b.blocked ? ["bad", `${b.blocked} blocked`] : [{ 0: "wait", 4: "OnRent", 6: "ok" }[b.stage] || "info", B.STAGES[b.stage].label];
 const paid = b => (b.stage ? b.amount + b.deposit : 0);
 const urgency = b => (b.overdue ? -1e6 + b.due : 0) + (b.blocked ? -1e5 : 0) + (b.stage === 6 ? 1e6 : 0) + b.due;
@@ -3358,7 +3358,7 @@ window.SETTINGS = { Settings };
 const { useState } = React;
 const { html, ICON, HoldButton } = BITS;
 const B = BIKO;
-const SVCS = [["tour", "Tour"], ["gigg", "Gigg"], ["lux", "Lux"]];
+const SVCS = [["tour", "Tour"], ["gigg", "Gig"], ["lux", "Lux"]];
 /* duration bands per service: [key, label, factor on the model's base rate], and the unit shown */
 const DUR = {
   tour: { unit: "per day", bands: [["d1", "1 day", 1], ["d2", "2–6 days", 0.9], ["d7", "7+ days", 0.8]] },
@@ -3399,7 +3399,7 @@ const POLICY = [
     ["dmg_big", "Damage cap at or above the threshold, with insurance claim", 25000, "₹", 0, 500000]] },
   { h: "KYC", br: "BR-16", rows: [["kyc_window", "Renewal window before a document expires", 30, "days", 1, 365]] },
   { h: "Customers", br: "BR-27", rows: [["min_age", "Minimum age", 18, "years", 16, 99]] },
-  { h: "Gigg swap limit", br: "BR-18", unl: true, rows: [
+  { h: "Gig swap limit", br: "BR-18", unl: true, rows: [
     ["swap_day", "Daily plan", 3, "swaps", 0, 999],
     ["swap_week", "Weekly plan", 18, "swaps", 0, 999],
     ["swap_month", "Monthly plan", null, "swaps", 0, 999]] },
@@ -3631,7 +3631,7 @@ const PAGES = [
 const SITE = [
   { id: "home", title: "Home", meta: "Rent EVs and bikes in Munnar | Biko", desc: "Book electric and petrol two-wheelers online and pick up at a Biko Station in Munnar." },
   { id: "tour", title: "Tour", meta: "Daily bike rentals in Munnar | Biko Tour", desc: "Daily rentals for exploring Munnar, booked and paid online." },
-  { id: "gigg", title: "Gigg", meta: "Delivery rider plans | Biko Gigg", desc: "EV plans for delivery riders with battery swaps." },
+  { id: "gigg", title: "Gig", meta: "Delivery rider plans | Biko Gig", desc: "EV plans for delivery riders with battery swaps." },
   { id: "lux", title: "Lux", meta: "Monthly bike subscription | Biko Lux", desc: "Keep a vehicle for a month or more with one subscription." },
 ];
 const STATE = { published: ["Published", "ok"], draft: ["Draft", "wait"] };
@@ -3722,13 +3722,13 @@ function Cms({ tools }) {
 }
 
 /* ---------- Banners ---------- */
-const LINKS = [["tour", "Tour"], ["gigg", "Gigg"], ["lux", "Lux"], ["invest", "Invest"], ["referral", "Referrals"], ["none", "No link"]];
+const LINKS = [["tour", "Tour"], ["gigg", "Gig"], ["lux", "Lux"], ["invest", "Invest"], ["referral", "Referrals"], ["none", "No link"]];
 const BANNERS = [
   { id: "bn_1", title: "Monsoon rides, 15% off", link: "tour", from: "2026-12-01", to: "2027-01-15", on: true, tone: 0 },
   { id: "bn_2", title: "Refer a friend, ride free", link: "referral", from: "2026-11-01", to: "2027-03-31", on: true, tone: 1 },
   { id: "bn_3", title: "Lux, your bike for the month", link: "lux", from: "2027-01-05", to: "2027-02-28", on: true, tone: 2 },
   { id: "bn_4", title: "Grow with Biko Invest", link: "invest", from: "2026-10-01", to: "2026-12-20", on: true, tone: 3 },
-  { id: "bn_5", title: "Gigg plans for riders", link: "gigg", from: "2026-12-10", to: "2027-02-10", on: false, tone: 1 },
+  { id: "bn_5", title: "Gig plans for riders", link: "gigg", from: "2026-12-10", to: "2027-02-10", on: false, tone: 1 },
 ];
 const TONES = 4;
 const day = () => new Date().toISOString().slice(0, 10);
@@ -3786,7 +3786,7 @@ function Banners({ tools }) {
           <span class="cx-notch"></span>
           <b class="cx-hi">Good morning</b>
           <div class="cx-strip">${live.length ? live.map(b => html`<${Art} key=${b.id} b=${b} />`) : html`<p class="empty-line">No live banners.</p>`}</div>
-          <div class="cx-svc"><span>Tour</span><span>Gigg</span><span>Lux</span></div>
+          <div class="cx-svc"><span>Tour</span><span>Gig</span><span>Lux</span></div>
         </div>
       </aside>
     </div>
@@ -3805,12 +3805,12 @@ window.SEC_CONTENT = { Cms, Banners };
 const { useState } = React;
 const { html, ICON, Sheet, useUndo, HoldButton } = BITS;
 const B = BIKO;
-const SVC = { tour: "Tour", gigg: "Gigg", lux: "Lux" };
+const SVC = { tour: "Tour", gigg: "Gig", lux: "Lux" };
 const TODAY = "2026-12-28";
 
 const COUPONS = [
   { id: "cpn_1", code: "MUNNAR10", kind: "percent", value: 10, svcs: ["tour"], from: "2026-12-01", to: "2027-01-31", used: 84, limit: 500, on: true },
-  { id: "cpn_2", code: "GIGG500", kind: "flat", value: 500, svcs: ["gigg"], from: "2026-11-15", to: "2027-02-28", used: 31, limit: 100, on: true },
+  { id: "cpn_2", code: "GIG500", kind: "flat", value: 500, svcs: ["gigg"], from: "2026-11-15", to: "2027-02-28", used: 31, limit: 100, on: true },
   { id: "cpn_3", code: "LUXFIRST", kind: "percent", value: 15, svcs: ["lux"], from: "2026-10-01", to: "2026-12-15", used: 12, limit: 50, on: true },
   { id: "cpn_4", code: "NEWYEAR", kind: "flat", value: 300, svcs: ["tour", "lux"], from: "2027-01-01", to: "2027-01-07", used: 0, limit: 200, on: true },
   { id: "cpn_5", code: "MONSOON", kind: "percent", value: 20, svcs: ["tour", "gigg"], from: "2026-06-01", to: "2026-09-30", used: 200, limit: 200, on: false },
@@ -3963,8 +3963,8 @@ const { useState, useEffect, useRef } = React;
 const { html } = BITS;
 const B = BIKO;
 const SVC_COL = { tour: "#f2a600", gigg: "#00b894", lux: "#6a4ce2" };
-const SVC_NAME = { tour: "Tour", gigg: "Gigg", lux: "Lux" };
-/* PowerType in apps/fleet/enums.py; Tour models are petrol, Gigg and Lux electric */
+const SVC_NAME = { tour: "Tour", gigg: "Gig", lux: "Lux" };
+/* PowerType in apps/fleet/enums.py; Tour models are petrol, Gig and Lux electric */
 const POWER = { tour: "fuel", gigg: "electric", lux: "electric" };
 const RANGES = [[7, "7 days"], [30, "30 days"], [90, "90 days"]];
 const TYPES = [["all", "All types"], ["electric", "Electric"], ["fuel", "Fuel"]];
@@ -4603,7 +4603,7 @@ window.SEC_STAFF = { Page };
 const { useState } = React;
 const { html, ICON, Sheet, useUndo } = BITS;
 const B = BIKO;
-const SVCN = { tour: "Tour", gigg: "Gigg", lux: "Lux" };
+const SVCN = { tour: "Tour", gigg: "Gig", lux: "Lux" };
 const initials = n => n.split(" ").map(w => w[0]).slice(0, 2).join("");
 const Av = ({ name, big }) => html`<span class=${"av" + (big ? " big" : "")} aria-hidden="true">${initials(name)}</span>`;
 const Field = ({ label, children }) => html`<div class="kfield"><span>${label}</span><output>${children}</output></div>`;
@@ -4911,7 +4911,7 @@ const SETTINGS_LINK = ["settings", "Settings"];
 const LIVE = [...DAILY, ...PEOPLE, ...SETUP, ...CONTENT, SETTINGS_LINK];
 const KEYS = [...LIVE.map(x => x[0]), "erp_sync"];
 const TABS = ["today", "bookings", "vehicles", "kyc"];
-const SVCS = [["all", "All"], ["tour", "Tour"], ["gigg", "Gigg"], ["lux", "Lux"]];
+const SVCS = [["all", "All"], ["tour", "Tour"], ["gigg", "Gig"], ["lux", "Lux"]];
 /* the signed-in staff member; an admin holds every module at every station */
 const ME = { initials: "PJ", name: "Priya Joseph", admin: true };
 const store = {
@@ -5016,5 +5016,12 @@ ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
 }
 
 </script>
-</body>
+<style id="admin-responsive">
+.col{min-height:0}
+.facts-dl dt .mono,.facts-dl dt .link{white-space:nowrap}
+@media(max-width:760px){.kdetail{scroll-margin-top:12px}}
+</style>
+<script>
+document.addEventListener('click',function(e){if(innerWidth>900)return;var r=e.target.closest&&e.target.closest('.kside tbody tr');if(!r)return;setTimeout(function(){var d=document.querySelector('.kdetail');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})},80)});
+</script></body>
 </html>
