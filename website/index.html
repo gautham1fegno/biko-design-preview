@@ -4012,6 +4012,19 @@ main .cards article .vd-st .ux-trig{min-height:46px;font-size:14px!important;bac
 .rp-back,.vd-back2{display:inline-flex;align-items:center;margin:0 0 6px}
 .rp-back,.vd-back2{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;margin:0 0 14px!important}
 .rp-back,.vd-back2{margin-top:12px!important;font-weight:700!important;font-size:15px!important}
+/* ===== Responsive fixes ===== */
+#ride .ftr .legal{padding-right:72px}
+@media(max-width:760px){
+ #ride .find{display:block!important;position:absolute!important;left:16px!important;right:16px!important;top:auto!important;bottom:96px!important;width:auto!important;max-width:none!important;transform:none!important;z-index:6!important;padding:16px!important}
+ #ride .find h2{font-size:17px!important;margin:0 0 10px!important}
+ #ride .find .go{width:100%!important}
+ #ride .find .pop{top:auto!important;bottom:calc(100% + 8px)!important;left:0!important;right:0!important;box-shadow:0 18px 40px -12px #0006}
+ #ride .ftr .legal{flex-direction:column;align-items:flex-start;gap:6px}
+ .bk-hist{font-size:0!important;width:44px;min-width:44px;padding:0!important;justify-content:center}
+ #acct .ac-nav .ac-navl button[aria-current=true]{background:#1c1610!important;color:#fff!important;border-color:#1c1610!important}
+}
+@media(max-width:760px) and (max-height:720px){#ride .find{bottom:84px!important;padding:12px!important}#ride .find h2{display:none}}
+@media(min-width:761px) and (max-width:1100px){#ride .copy{max-width:calc(100% - 330px)!important}}
 </style><script id="app-parity">
 // ===== App parity: account area and flows (loaded after the main script) =====
 var SUB=null,FINES=[],NOTES=[],REWARDS=[],PAYS=[],ISSUES=[],seeded=false,LATE={grace:30,perHour:100}
@@ -4476,6 +4489,9 @@ var idleT;function idleReset(){clearTimeout(idleT);if(!logged)return;idleT=setTi
  var _close=acClose;acClose=function(){_close();pageLenis(true)}
 
 })()
+
+/* keep the open account section visible in the scrolling tab row on phones */
+var _acRenderR=acRender;acRender=function(k){_acRenderR(k);var a=document.querySelector('#acct .ac-navl [aria-current=true]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-16}}
 
 </script>
 
